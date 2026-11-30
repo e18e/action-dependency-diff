@@ -23584,7 +23584,7 @@ function processPackages(input) {
     }
     const modulesIndex = pkgKey.lastIndexOf("node_modules/");
     let name = pkg.name;
-    if (modulesIndex !== -1) {
+    if (!name && modulesIndex !== -1) {
       name = pkgKey.slice(modulesIndex + "node_modules/".length);
     }
     packageMap[pkgKey] = {
@@ -23720,6 +23720,32 @@ async function parseYarn(input, packageJson) {
 }
 var indentPattern = /^( *)/;
 var quotePattern = /^['"]|['"]$/g;
+function setNameFromKey(pkg, pkgKey) {
+  const separatorIndex = pkgKey.indexOf("@", 1);
+  const name = pkgKey.slice(0, separatorIndex);
+  const range = pkgKey.slice(separatorIndex + 1);
+  if (range.startsWith("npm:")) {
+    const target = range.slice("npm:".length);
+    const targetSeparatorIndex = target.indexOf("@", 1);
+    if (targetSeparatorIndex !== -1) {
+      pkg.name = target.slice(0, targetSeparatorIndex);
+      return;
+    }
+  }
+  pkg.name = name;
+}
+function createDependency(pkgKey) {
+  const pkg = {
+    name: "",
+    version: "",
+    dependencies: [],
+    devDependencies: [],
+    optionalDependencies: [],
+    peerDependencies: []
+  };
+  setNameFromKey(pkg, pkgKey);
+  return pkg;
+}
 function processYarnV1(input, packageMap) {
   const lineReader = createLineReader(input);
   let currentPackage = null;
@@ -23738,22 +23764,10 @@ function processYarnV1(input, packageMap) {
         if (!currentPackage) {
           let pkg = packageMap[pkgKey];
           if (!pkg) {
-            pkg = {
-              name: "",
-              version: "",
-              dependencies: [],
-              devDependencies: [],
-              optionalDependencies: [],
-              peerDependencies: []
-            };
+            pkg = createDependency(pkgKey);
             packageMap[pkgKey] = pkg;
           }
           currentPackage = pkg;
-          if (!pkg.name) {
-            const separatorIndex = pkgKey.indexOf("@", 1);
-            const name = pkgKey.slice(0, separatorIndex);
-            pkg.name = name;
-          }
         } else {
           packageMap[pkgKey] = currentPackage;
         }
@@ -23783,14 +23797,7 @@ function processYarnV1(input, packageMap) {
       const depPkgKey = `${depName}@${depSemver}`;
       let depPkg = packageMap[depPkgKey];
       if (!depPkg) {
-        depPkg = {
-          name: depName,
-          version: "",
-          dependencies: [],
-          devDependencies: [],
-          optionalDependencies: [],
-          peerDependencies: []
-        };
+        depPkg = createDependency(depPkgKey);
         packageMap[depPkgKey] = depPkg;
       }
       currentPackage[currentDepType].push(depPkg);
@@ -23811,22 +23818,10 @@ function processYarn(input, packageMap) {
         }
       }
       if (!pkg) {
-        pkg = {
-          name: "",
-          version: "",
-          dependencies: [],
-          devDependencies: [],
-          optionalDependencies: [],
-          peerDependencies: []
-        };
+        pkg = createDependency(pkgKeys[0]);
       }
       packageMap[pair.key] = pkg;
       for (const pkgKey of pkgKeys) {
-        if (!pkg.name) {
-          const separatorIndex = pkgKey.indexOf("@", 1);
-          const name = pkgKey.slice(0, separatorIndex);
-          pkg.name = name;
-        }
         packageMap[pkgKey] = pkg;
       }
     } else if (pair.path.length === 1 && pair.key === "version" && pair.value) {
@@ -23844,14 +23839,7 @@ function processYarn(input, packageMap) {
       const depPkgKey = `${depName}@${depSemver}`;
       let depPkg = packageMap[depPkgKey];
       if (!depPkg) {
-        depPkg = {
-          name: depName,
-          version: "",
-          dependencies: [],
-          devDependencies: [],
-          optionalDependencies: [],
-          peerDependencies: []
-        };
+        depPkg = createDependency(depPkgKey);
         packageMap[depPkgKey] = depPkg;
       }
       if (pkg) {
@@ -23882,8 +23870,7 @@ function processRootDependencies(packageJson, root, packageMap) {
     }
     const destination = root[depType];
     for (const [depName, semver] of Object.entries(deps)) {
-      const mapKey = `${depName}@npm:${semver}`;
-      const existing = packageMap[mapKey];
+      const existing = packageMap[`${depName}@${semver}`] ?? packageMap[`${depName}@npm:${semver}`];
       if (existing) {
         destination.push(existing);
       }
@@ -23908,18 +23895,13 @@ async function parsePnpm(input) {
       const [, , dependencyType, packageName] = pair.path;
       const key = pair.key;
       if (key === "version" && pair.value) {
-        const versionKey = pair.value;
-        const mapKey = `${packageName}@${versionKey}`;
-        const currentPackage = getOrCreatePackage(packageMap, mapKey, packageName, versionKey);
+        const currentPackage = getOrCreateDependency(packageMap, packageName, pair.value);
         tryAddDependency(root, dependencyType, currentPackage);
       }
     } else if (pair.path.length === 3 && pair.path[0] === "snapshots") {
       const [, mapKey, dependencyType] = pair.path;
       const currentPackage = getOrCreatePackage(packageMap, mapKey);
-      const depVersionKey = pair.value;
-      const depName = pair.key;
-      const depMapKey = `${depName}@${depVersionKey}`;
-      const depPackage = getOrCreatePackage(packageMap, depMapKey, depName, depVersionKey ?? void 0);
+      const depPackage = getOrCreateDependency(packageMap, pair.key, pair.value);
       tryAddDependency(currentPackage, dependencyType, depPackage);
     }
   }
@@ -23928,6 +23910,17 @@ async function parsePnpm(input) {
     packages: Object.values(packageMap),
     root
   };
+}
+function getOrCreateDependency(packageMap, depName, versionKey) {
+  if (versionKey && isAliasedVersionKey(versionKey)) {
+    return getOrCreatePackage(packageMap, versionKey);
+  }
+  return getOrCreatePackage(packageMap, `${depName}@${versionKey}`, depName, versionKey ?? void 0);
+}
+function isAliasedVersionKey(versionKey) {
+  const version = computeVersionForVersionKey(versionKey);
+  const separatorIndex = version.indexOf("@", 1);
+  return separatorIndex !== -1 && !version.slice(0, separatorIndex).includes(":");
 }
 function getOrCreatePackage(packageMap, mapKey, name, versionKey) {
   let pkg = packageMap[mapKey];
@@ -24000,7 +23993,7 @@ function processPackages2(rootPackage, input) {
     const versionIndex = versionKey.indexOf("@", 1);
     const version = versionKey.slice(versionIndex + 1);
     const name = versionKey.slice(0, versionIndex);
-    const pkg = {
+    packageMap[pkgKey] = {
       name,
       version,
       dependencies: [],
@@ -24008,7 +24001,6 @@ function processPackages2(rootPackage, input) {
       peerDependencies: [],
       optionalDependencies: []
     };
-    packageMap[pkgKey] = pkg;
   }
   for (const [pkgKey, pkgInfo] of Object.entries(input)) {
     const [, , packageInfo] = pkgInfo;
