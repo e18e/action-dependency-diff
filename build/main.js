@@ -25246,6 +25246,16 @@ async function postCommentFromArtifact() {
   );
   info(`Posting comment to PR #${result.pr_number}`);
   const octokit = getOctokit(token);
+  if (result.has_warnings === false) {
+    const existingCommentId = await findExistingComment(
+      octokit,
+      result.pr_number
+    );
+    if (!existingCommentId) {
+      info("No dependency warnings found. Skipping comment creation.");
+      return;
+    }
+  }
   await upsertComment(octokit, result.pr_number, result.body);
 }
 async function analyzeAndComment() {
@@ -25441,7 +25451,11 @@ ${report}`;
     await fs4.mkdir(tmpDir, { recursive: true });
     await fs4.writeFile(
       outputPath,
-      JSON.stringify({ pr_number: prNumber, body: commentBody })
+      JSON.stringify({
+        pr_number: prNumber,
+        body: commentBody,
+        has_warnings: messages.length > 0
+      })
     );
     setOutput("artifact-path", outputPath);
     info(`Wrote artifact to ${outputPath}`);

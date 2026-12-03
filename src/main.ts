@@ -34,6 +34,8 @@ import {findExistingComment, upsertComment, writeJobSummary} from './github.js';
 interface ArtifactResult {
   pr_number: number;
   body: string;
+  // Missing in artifacts written by older versions, which always commented.
+  has_warnings?: boolean;
 }
 
 async function postCommentFromArtifact(): Promise<void> {
@@ -55,6 +57,17 @@ async function postCommentFromArtifact(): Promise<void> {
   core.info(`Posting comment to PR #${result.pr_number}`);
 
   const octokit = github.getOctokit(token);
+  if (result.has_warnings === false) {
+    const existingCommentId = await findExistingComment(
+      octokit,
+      result.pr_number
+    );
+    if (!existingCommentId) {
+      core.info('No dependency warnings found. Skipping comment creation.');
+      return;
+    }
+  }
+
   await upsertComment(octokit, result.pr_number, result.body);
 }
 
@@ -287,7 +300,11 @@ async function analyzeAndComment(): Promise<void> {
     await fs.mkdir(tmpDir, {recursive: true});
     await fs.writeFile(
       outputPath,
-      JSON.stringify({pr_number: prNumber, body: commentBody})
+      JSON.stringify({
+        pr_number: prNumber,
+        body: commentBody,
+        has_warnings: messages.length > 0
+      } satisfies ArtifactResult)
     );
 
     core.setOutput('artifact-path', outputPath);
