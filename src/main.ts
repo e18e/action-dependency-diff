@@ -29,7 +29,7 @@ import {scanForInstallScripts} from './checks/install-scripts.js';
 import {scanForBundleSize} from './checks/bundle-size.js';
 import {formatBytes, parseCommaList} from './common.js';
 import {ARTIFACT_FILENAME, COMMENT_TAG} from './constants.js';
-import {upsertComment, writeJobSummary} from './github.js';
+import {findExistingComment, upsertComment, writeJobSummary} from './github.js';
 
 interface ArtifactResult {
   pr_number: number;
@@ -57,9 +57,18 @@ async function postCommentFromArtifact(): Promise<void> {
   core.info(`Posting comment to PR #${result.pr_number}`);
 
   const octokit = github.getOctokit(token);
-  await upsertComment(octokit, result.pr_number, result.body, {
-    createIfMissing: result.has_warnings !== false
-  });
+  if (result.has_warnings === false) {
+    const existingCommentId = await findExistingComment(
+      octokit,
+      result.pr_number
+    );
+    if (!existingCommentId) {
+      core.info('No dependency warnings found. Skipping comment creation.');
+      return;
+    }
+  }
+
+  await upsertComment(octokit, result.pr_number, result.body);
 }
 
 async function analyzeAndComment(): Promise<void> {
@@ -304,9 +313,18 @@ async function analyzeAndComment(): Promise<void> {
   }
 
   const octokit = github.getOctokit(token);
-  await upsertComment(octokit, prNumber, commentBody, {
-    createIfMissing: messages.length > 0
-  });
+
+  if (messages.length === 0) {
+    const existingCommentId = await findExistingComment(octokit, prNumber);
+    if (existingCommentId) {
+      await upsertComment(octokit, prNumber, commentBody);
+    } else {
+      core.info('No dependency warnings found. Skipping comment creation.');
+    }
+    return;
+  }
+
+  await upsertComment(octokit, prNumber, commentBody);
 }
 
 async function run(): Promise<void> {

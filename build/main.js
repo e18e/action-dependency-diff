@@ -25217,7 +25217,7 @@ async function writeJobSummary(report) {
     info(`Failed to write job summary: ${err}`);
   }
 }
-async function upsertComment(octokit, prNumber, body, { createIfMissing = true } = {}) {
+async function upsertComment(octokit, prNumber, body) {
   const { owner, repo } = context2.repo;
   const existingCommentId = await findExistingComment(octokit, prNumber);
   if (existingCommentId) {
@@ -25228,7 +25228,7 @@ async function upsertComment(octokit, prNumber, body, { createIfMissing = true }
       body
     });
     info(`Updated existing dependency diff comment #${existingCommentId}`);
-  } else if (createIfMissing) {
+  } else {
     await octokit.rest.issues.createComment({
       owner,
       repo,
@@ -25236,8 +25236,6 @@ async function upsertComment(octokit, prNumber, body, { createIfMissing = true }
       body
     });
     info("Created new dependency diff comment");
-  } else {
-    info("No existing dependency diff comment, skipping creation");
   }
 }
 
@@ -25256,9 +25254,17 @@ async function postCommentFromArtifact() {
   );
   info(`Posting comment to PR #${result.pr_number}`);
   const octokit = getOctokit(token);
-  await upsertComment(octokit, result.pr_number, result.body, {
-    createIfMissing: result.has_warnings !== false
-  });
+  if (result.has_warnings === false) {
+    const existingCommentId = await findExistingComment(
+      octokit,
+      result.pr_number
+    );
+    if (!existingCommentId) {
+      info("No dependency warnings found. Skipping comment creation.");
+      return;
+    }
+  }
+  await upsertComment(octokit, result.pr_number, result.body);
 }
 async function analyzeAndComment() {
   const baseWorkspace = process2.env.GITHUB_WORKSPACE || process2.cwd();
@@ -25464,9 +25470,16 @@ ${report}`;
     return;
   }
   const octokit = getOctokit(token);
-  await upsertComment(octokit, prNumber, commentBody, {
-    createIfMissing: messages.length > 0
-  });
+  if (messages.length === 0) {
+    const existingCommentId = await findExistingComment(octokit, prNumber);
+    if (existingCommentId) {
+      await upsertComment(octokit, prNumber, commentBody);
+    } else {
+      info("No dependency warnings found. Skipping comment creation.");
+    }
+    return;
+  }
+  await upsertComment(octokit, prNumber, commentBody);
 }
 async function run() {
   try {
