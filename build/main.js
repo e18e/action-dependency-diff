@@ -24586,9 +24586,9 @@ function comparePackSizes(basePacks, sourcePacks, threshold) {
 }
 
 // node_modules/module-replacements/dist/main.js
-import nativeRaw from "./native-YITS6F5J.json" with { type: "json" };
-import microUtilsRaw from "./micro-utilities-4653YRA3.json" with { type: "json" };
-import preferredRaw from "./preferred-SDDUH75S.json" with { type: "json" };
+import nativeRaw from "./native-DFLI5MKD.json" with { type: "json" };
+import microUtilsRaw from "./micro-utilities-KCSO6DAB.json" with { type: "json" };
+import preferredRaw from "./preferred-WWYA2IKG.json" with { type: "json" };
 
 // node_modules/module-replacements/dist/util.js
 function resolveDocUrl(url) {

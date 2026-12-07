@@ -212,6 +212,33 @@
         {"engine": "webview_ios", "minVersion": "12.2"}
       ]
     },
+    "AbortSignal.timeout": {
+      "id": "AbortSignal.timeout",
+      "type": "native",
+      "url": {"type": "mdn", "id": "Web/API/AbortSignal/timeout_static"},
+      "webFeatureId": {
+        "featureId": "abortsignal-timeout",
+        "compatKey": "api.AbortSignal.timeout_static"
+      },
+      "engines": [
+        {"engine": "chrome", "minVersion": "124"},
+        {"engine": "chrome_android", "minVersion": "124"},
+        {"engine": "edge", "minVersion": "124"},
+        {"engine": "firefox", "minVersion": "100"},
+        {"engine": "firefox_android", "minVersion": "100"},
+        {"engine": "safari", "minVersion": "16"},
+        {"engine": "safari_ios", "minVersion": "16"},
+        {"engine": "bun", "minVersion": "1.0.0"},
+        {"engine": "deno", "minVersion": "1.20"},
+        {"engine": "nodejs", "minVersion": "17.3.0"},
+        {"engine": "oculus", "minVersion": "33"},
+        {"engine": "opera", "minVersion": "110"},
+        {"engine": "opera_android", "minVersion": "82"},
+        {"engine": "samsunginternet_android", "minVersion": "27.0"},
+        {"engine": "webview_android", "minVersion": "124"},
+        {"engine": "webview_ios", "minVersion": "16"}
+      ]
+    },
     "AggregateError": {
       "id": "AggregateError",
       "type": "native",
@@ -270,6 +297,36 @@
         {"engine": "samsunginternet_android", "minVersion": "5.0"},
         {"engine": "webview_android", "minVersion": "45"},
         {"engine": "webview_ios", "minVersion": "9"}
+      ]
+    },
+    "Array.fromAsync": {
+      "id": "Array.fromAsync",
+      "type": "native",
+      "url": {
+        "type": "mdn",
+        "id": "Web/JavaScript/Reference/Global_Objects/Array/fromAsync"
+      },
+      "webFeatureId": {
+        "featureId": "array-fromasync",
+        "compatKey": "javascript.builtins.Array.fromAsync"
+      },
+      "engines": [
+        {"engine": "chrome", "minVersion": "121"},
+        {"engine": "chrome_android", "minVersion": "121"},
+        {"engine": "edge", "minVersion": "121"},
+        {"engine": "firefox", "minVersion": "115"},
+        {"engine": "firefox_android", "minVersion": "115"},
+        {"engine": "safari", "minVersion": "16.4"},
+        {"engine": "safari_ios", "minVersion": "16.4"},
+        {"engine": "bun", "minVersion": "1.0.0"},
+        {"engine": "deno", "minVersion": "1.38"},
+        {"engine": "nodejs", "minVersion": "22.0.0"},
+        {"engine": "oculus", "minVersion": "32"},
+        {"engine": "opera", "minVersion": "107"},
+        {"engine": "opera_android", "minVersion": "81"},
+        {"engine": "samsunginternet_android", "minVersion": "25.0"},
+        {"engine": "webview_android", "minVersion": "121"},
+        {"engine": "webview_ios", "minVersion": "16.4"}
       ]
     },
     "Array.isArray": {
@@ -1684,6 +1741,33 @@
         {"engine": "webview_ios", "minVersion": "4"}
       ]
     },
+    "EncodingAPI": {
+      "id": "EncodingAPI",
+      "type": "native",
+      "webFeatureId": {
+        "featureId": "text-encoding",
+        "compatKey": "api.TextEncoder"
+      },
+      "url": {"type": "mdn", "id": "Web/API/Encoding_API"},
+      "engines": [
+        {"engine": "chrome", "minVersion": "38"},
+        {"engine": "chrome_android", "minVersion": "38"},
+        {"engine": "edge", "minVersion": "79"},
+        {"engine": "firefox", "minVersion": "18"},
+        {"engine": "firefox_android", "minVersion": "18"},
+        {"engine": "safari", "minVersion": "10.1"},
+        {"engine": "safari_ios", "minVersion": "10.3"},
+        {"engine": "bun", "minVersion": "1.0.0"},
+        {"engine": "deno", "minVersion": "1.0"},
+        {"engine": "nodejs", "minVersion": "11.0.0"},
+        {"engine": "oculus", "minVersion": "5.0"},
+        {"engine": "opera", "minVersion": "25"},
+        {"engine": "opera_android", "minVersion": "25"},
+        {"engine": "samsunginternet_android", "minVersion": "3.0"},
+        {"engine": "webview_android", "minVersion": "38"},
+        {"engine": "webview_ios", "minVersion": "10.3"}
+      ]
+    },
     "Error": {
       "id": "Error",
       "type": "native",
@@ -1815,6 +1899,31 @@
         {"engine": "webview_ios", "minVersion": "1"}
       ]
     },
+    "FormData": {
+      "id": "FormData",
+      "type": "native",
+      "url": {"type": "mdn", "id": "Web/API/FormData"},
+      "webFeatureId": {"featureId": "xhr", "compatKey": "api.FormData"},
+      "engines": [
+        {"engine": "chrome", "minVersion": "5"},
+        {"engine": "chrome_android", "minVersion": "18"},
+        {"engine": "edge", "minVersion": "12"},
+        {"engine": "firefox", "minVersion": "4"},
+        {"engine": "firefox_android", "minVersion": "4"},
+        {"engine": "safari", "minVersion": "5"},
+        {"engine": "safari_ios", "minVersion": "5"},
+        {"engine": "bun", "minVersion": "1.0.0"},
+        {"engine": "deno", "minVersion": "1.0"},
+        {"engine": "ie", "minVersion": "10"},
+        {"engine": "nodejs", "minVersion": "18.0.0"},
+        {"engine": "oculus", "minVersion": "5.0"},
+        {"engine": "opera", "minVersion": "12"},
+        {"engine": "opera_android", "minVersion": "12"},
+        {"engine": "samsunginternet_android", "minVersion": "1.0"},
+        {"engine": "webview_android", "minVersion": "3"},
+        {"engine": "webview_ios", "minVersion": "5"}
+      ]
+    },
     "Function.prototype.bind": {
       "id": "Function.prototype.bind",
       "type": "native",
@@ -1899,6 +2008,37 @@
         {"engine": "deno", "minVersion": "1.8"},
         {"engine": "ie", "minVersion": "11"},
         {"engine": "nodejs", "minVersion": "13.0.0"},
+        {"engine": "oculus", "minVersion": "5.0"},
+        {"engine": "opera", "minVersion": "15"},
+        {"engine": "opera_android", "minVersion": "14"},
+        {"engine": "samsunginternet_android", "minVersion": "1.5"},
+        {"engine": "webview_android", "minVersion": "4.4"},
+        {"engine": "webview_ios", "minVersion": "10"}
+      ]
+    },
+    "Intl.DateTimeFormat.prototype.resolvedOptions": {
+      "id": "Intl.DateTimeFormat.prototype.resolvedOptions",
+      "type": "native",
+      "url": {
+        "type": "mdn",
+        "id": "Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/resolvedOptions"
+      },
+      "webFeatureId": {
+        "featureId": "intl",
+        "compatKey": "javascript.builtins.Intl.DateTimeFormat.resolvedOptions"
+      },
+      "engines": [
+        {"engine": "chrome", "minVersion": "24"},
+        {"engine": "chrome_android", "minVersion": "25"},
+        {"engine": "edge", "minVersion": "12"},
+        {"engine": "firefox", "minVersion": "29"},
+        {"engine": "firefox_android", "minVersion": "56"},
+        {"engine": "safari", "minVersion": "10"},
+        {"engine": "safari_ios", "minVersion": "10"},
+        {"engine": "bun", "minVersion": "1.0.0"},
+        {"engine": "deno", "minVersion": "1.8"},
+        {"engine": "ie", "minVersion": "11"},
+        {"engine": "nodejs", "minVersion": "0.12.0"},
         {"engine": "oculus", "minVersion": "5.0"},
         {"engine": "opera", "minVersion": "15"},
         {"engine": "opera_android", "minVersion": "14"},
@@ -5058,6 +5198,34 @@
         {"engine": "nodejs", "minVersion": "16.9.0"}
       ]
     },
+    "stream.finished": {
+      "id": "stream.finished",
+      "type": "native",
+      "nodeFeatureId": {"moduleName": "node:stream", "exportName": "finished"},
+      "url": {
+        "type": "node",
+        "id": "api/stream.html#streamfinishedstream-options-callback"
+      },
+      "engines": [
+        {"engine": "cloudflare", "minVersion": "0.0.1"},
+        {"engine": "netlify", "minVersion": "0.0.1"},
+        {"engine": "nodejs", "minVersion": "10.0.0"}
+      ]
+    },
+    "stream.pipeline": {
+      "id": "stream.pipeline",
+      "type": "native",
+      "nodeFeatureId": {"moduleName": "node:stream", "exportName": "pipeline"},
+      "url": {
+        "type": "node",
+        "id": "api/stream.html#streampipelinesource-transforms-destination-callback"
+      },
+      "engines": [
+        {"engine": "cloudflare", "minVersion": "0.0.1"},
+        {"engine": "netlify", "minVersion": "0.0.1"},
+        {"engine": "nodejs", "minVersion": "0.10.0"}
+      ]
+    },
     "streamConsumers": {
       "id": "streamConsumers",
       "type": "native",
@@ -5166,6 +5334,11 @@
       "moduleName": "@babel/plugin-transform-object-rest-spread",
       "replacements": ["spread_syntax"]
     },
+    "@ungap/structured-clone": {
+      "type": "module",
+      "moduleName": "@ungap/structured-clone",
+      "replacements": ["structuredClone"]
+    },
     "a-sync-waterfall": {
       "type": "module",
       "moduleName": "a-sync-waterfall",
@@ -5216,6 +5389,16 @@
       "type": "module",
       "moduleName": "array-every",
       "replacements": ["Array.prototype.every"]
+    },
+    "array-find-index": {
+      "type": "module",
+      "moduleName": "array-find-index",
+      "replacements": ["Array.prototype.findIndex"]
+    },
+    "array-from": {
+      "type": "module",
+      "moduleName": "array-from",
+      "replacements": ["Array.from"]
     },
     "array-includes": {
       "type": "module",
@@ -5418,6 +5601,11 @@
       "moduleName": "auto-bind",
       "replacements": ["class_field_arrow_functions"]
     },
+    "base-64": {
+      "type": "module",
+      "moduleName": "base-64",
+      "replacements": ["btoa", "atob"]
+    },
     "big-integer": {
       "type": "module",
       "moduleName": "big-integer",
@@ -5572,6 +5760,11 @@
       "moduleName": "encode-utf8",
       "replacements": ["TextEncoder.encode"]
     },
+    "end-of-stream": {
+      "type": "module",
+      "moduleName": "end-of-stream",
+      "replacements": ["stream.finished"]
+    },
     "ends-with": {
       "type": "module",
       "moduleName": "ends-with",
@@ -5692,6 +5885,11 @@
       "moduleName": "event-target-shim",
       "replacements": ["EventTarget"]
     },
+    "execall": {
+      "type": "module",
+      "moduleName": "execall",
+      "replacements": ["String.prototype.matchAll"]
+    },
     "extend-shallow": {
       "type": "module",
       "moduleName": "extend-shallow",
@@ -5732,6 +5930,12 @@
       "moduleName": "foreachasync",
       "replacements": ["for...of"]
     },
+    "form-data": {
+      "type": "module",
+      "moduleName": "form-data",
+      "replacements": ["FormData"],
+      "url": {"type": "e18e", "id": "form-data"}
+    },
     "from": {
       "type": "module",
       "moduleName": "from",
@@ -5751,6 +5955,11 @@
       "type": "module",
       "moduleName": "from2-string",
       "replacements": ["Readable.from"]
+    },
+    "fromentries": {
+      "type": "module",
+      "moduleName": "fromentries",
+      "replacements": ["Object.fromEntries"]
     },
     "fs-exists-sync": {
       "type": "module",
@@ -5898,6 +6107,11 @@
       "replacements": ["extends", "util.inherits"],
       "url": {"type": "e18e", "id": "inherits"}
     },
+    "into-stream": {
+      "type": "module",
+      "moduleName": "into-stream",
+      "replacements": ["Readable.from"]
+    },
     "is-arrayish": {
       "type": "module",
       "moduleName": "is-arrayish",
@@ -5918,6 +6132,11 @@
       "moduleName": "is-finite",
       "replacements": ["Number.isFinite"]
     },
+    "is-integer": {
+      "type": "module",
+      "moduleName": "is-integer",
+      "replacements": ["Number.isInteger"]
+    },
     "is-nan": {
       "type": "module",
       "moduleName": "is-nan",
@@ -5934,6 +6153,11 @@
       "moduleName": "is-path-inside",
       "replacements": ["path.relative"],
       "url": {"type": "e18e", "id": "is-path-inside"}
+    },
+    "is-url": {
+      "type": "module",
+      "moduleName": "is-url",
+      "replacements": ["URL.canParse"]
     },
     "is-url-superb": {
       "type": "module",
@@ -6201,6 +6425,11 @@
       "moduleName": "native-promise-only",
       "replacements": ["Promise"]
     },
+    "node-abort-controller": {
+      "type": "module",
+      "moduleName": "node-abort-controller",
+      "replacements": ["AbortController"]
+    },
     "node-domexception": {
       "type": "module",
       "moduleName": "node-domexception",
@@ -6225,6 +6454,11 @@
       "type": "module",
       "moduleName": "number-is-integer",
       "replacements": ["Number.isInteger"]
+    },
+    "number-is-nan": {
+      "type": "module",
+      "moduleName": "number-is-nan",
+      "replacements": ["Number.isNaN"]
     },
     "number.isfinite": {
       "type": "module",
@@ -6331,6 +6565,11 @@
       "moduleName": "os-homedir",
       "replacements": ["os.homedir"]
     },
+    "os-locale": {
+      "type": "module",
+      "moduleName": "os-locale",
+      "replacements": ["Intl.DateTimeFormat.prototype.resolvedOptions"]
+    },
     "os-tmpdir": {
       "type": "module",
       "moduleName": "os-tmpdir",
@@ -6346,6 +6585,16 @@
       "moduleName": "p-defer",
       "replacements": ["Promise.withResolvers"]
     },
+    "p-finally": {
+      "type": "module",
+      "moduleName": "p-finally",
+      "replacements": ["Promise.prototype.finally"]
+    },
+    "p-map-series": {
+      "type": "module",
+      "moduleName": "p-map-series",
+      "replacements": ["Array.fromAsync"]
+    },
     "p-try": {
       "type": "module",
       "moduleName": "p-try",
@@ -6356,6 +6605,11 @@
       "moduleName": "pad-left",
       "replacements": ["String.prototype.padStart"]
     },
+    "pad-right": {
+      "type": "module",
+      "moduleName": "pad-right",
+      "replacements": ["String.prototype.padEnd"]
+    },
     "parseint": {
       "type": "module",
       "moduleName": "parseint",
@@ -6365,6 +6619,12 @@
       "type": "module",
       "moduleName": "path-is-absolute",
       "replacements": ["path.isAbsolute"]
+    },
+    "path-is-inside": {
+      "type": "module",
+      "moduleName": "path-is-inside",
+      "replacements": ["path.relative"],
+      "url": {"type": "e18e", "id": "is-path-inside"}
     },
     "path-parse": {
       "type": "module",
@@ -6420,6 +6680,11 @@
       "type": "module",
       "moduleName": "promish",
       "replacements": ["Promise"]
+    },
+    "pump": {
+      "type": "module",
+      "moduleName": "pump",
+      "replacements": ["stream.pipeline"]
     },
     "queue-microtask": {
       "type": "module",
@@ -6516,6 +6781,11 @@
       "type": "module",
       "moduleName": "stream-shift",
       "replacements": ["Readable.read"]
+    },
+    "stream-to-array": {
+      "type": "module",
+      "moduleName": "stream-to-array",
+      "replacements": ["Array.fromAsync"]
     },
     "string.prototype.at": {
       "type": "module",
@@ -6622,6 +6892,11 @@
       "moduleName": "text-decoding",
       "replacements": ["TextDecoder"]
     },
+    "text-encoding": {
+      "type": "module",
+      "moduleName": "text-encoding",
+      "replacements": ["EncodingAPI"]
+    },
     "through2-map": {
       "type": "module",
       "moduleName": "through2-map",
@@ -6631,6 +6906,11 @@
       "type": "module",
       "moduleName": "time-stamp",
       "replacements": ["Intl.DateTimeFormat"]
+    },
+    "timeout-signal": {
+      "type": "module",
+      "moduleName": "timeout-signal",
+      "replacements": ["AbortSignal.timeout"]
     },
     "timezone-support": {
       "type": "module",
@@ -6652,6 +6932,11 @@
       "type": "module",
       "moduleName": "to-data-view",
       "replacements": ["DataView"]
+    },
+    "to-readable-stream": {
+      "type": "module",
+      "moduleName": "to-readable-stream",
+      "replacements": ["Readable.from"]
     },
     "trim": {
       "type": "module",
@@ -6719,15 +7004,30 @@
       "moduleName": "url-parse",
       "replacements": ["URL"]
     },
+    "user-home": {
+      "type": "module",
+      "moduleName": "user-home",
+      "replacements": ["os.homedir"]
+    },
     "util.promisify": {
       "type": "module",
       "moduleName": "util.promisify",
       "replacements": ["util.promisify"]
     },
+    "utils-merge": {
+      "type": "module",
+      "moduleName": "utils-merge",
+      "replacements": ["spread_syntax"]
+    },
     "validate.io-array": {
       "type": "module",
       "moduleName": "validate.io-array",
       "replacements": ["Array.isArray"]
+    },
+    "validate.io-integer": {
+      "type": "module",
+      "moduleName": "validate.io-integer",
+      "replacements": ["Number.isInteger"]
     },
     "w3c-hr-time": {
       "type": "module",
